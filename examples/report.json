@@ -1,0 +1,23 @@
+{
+  "title": "通用技术报告示例",
+  "header": "技术报告示例",
+  "toc": true,
+  "blocks": [
+    {"type": "heading", "level": 1, "id": "intro", "text": "研究背景"},
+    {"type": "paragraph", "text": "本文仅用于验证报告排版，示例来源为虚构条目，不代表真实研究。参考[[cite:demo-b]]，并比较[[fig:trend]]和[[tab:parameters]]。"},
+    {"type": "heading", "level": 2, "id": "scope", "text": "研究范围"},
+    {"type": "heading", "level": 3, "id": "method", "text": "研究方法"},
+    {"type": "paragraph", "text": "按[[sec:scope]]所述范围开展示例计算，另参见[[cite:demo-a]][[cite:demo-b]]。计算关系见[[eq:ratio]]。"},
+    {"type": "figure", "id": "trend", "path": "trend.png", "caption": "示例趋势（模拟数据）", "width_cm": 8},
+    {"type": "table", "id": "parameters", "caption": "示例参数", "rows": [["参数", "数值", "单位"], ["长度", "12.5", "mm"], ["面积", "25", "mm²"]]},
+    {"type": "equation", "id": "ratio", "math": ["q = ", {"frac": ["F", "A"]}]},
+    {"type": "heading", "level": 1, "id": "result", "text": "研究结论"},
+    {"type": "heading", "level": 2, "id": "summary", "text": "总结"},
+    {"type": "heading", "level": 3, "id": "limits", "text": "适用范围"},
+    {"type": "paragraph", "text": "重复引用[[fig:trend]]、[[tab:parameters]]、[[eq:ratio]]与[[cite:demo-b]]。"}
+  ],
+  "references": {
+    "demo-a": {"text": "示例机构 A. 演示报告（虚构）[R]. 2026."},
+    "demo-b": {"text": "示例机构 B. 排版测试文档（虚构）[R]. 2026."}
+  }
+}
