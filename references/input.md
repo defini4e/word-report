@@ -40,7 +40,7 @@ Use tokens in body paragraphs, unnumbered paragraphs, captions and cells. Forwar
 
 ## Template contract
 
-`assets/default.dotx` is the user's final template. It has only TOC2 indentation changed from the supplied final template (0.5 cm offset; the remaining styles are unchanged); output packages normalize `w:sz`/`w:szCs` values like `21.0` to `21` (integer half-points, same 10.5 pt). The generator uses the following existing stable IDs, regardless of localized Word display names:
+`assets/default.dotx` is the user's final template. It indents TOC2 by 0.5 cm and sets 15 pt of space before numbered level-1 chapter headings. Level-2 and level-3 headings, unnumbered headings, and the rest of the styles are unchanged; output packages normalize `w:sz`/`w:szCs` values like `21.0` to `21` (integer half-points, same 10.5 pt). The generator uses the following existing stable IDs, regardless of localized Word display names:
 
 `a1` 正文; `1`, `21`, `31` 标题1–3; `ReportUnnumberedHeading` 无编号标题; `ReportFigure` 图片; `ReportFigureCaption` 图题; `ReportTableCaption` 表题; `ReportTableText` 表格正文; `ReportEquation` 公式; `ReportBibliography` 参考文献; `ReportCitation` 文献引用; `ReportTable` 三线表; `a5` 页眉; `TOC1`–`TOC3` 目录。
 

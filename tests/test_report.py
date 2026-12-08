@@ -64,6 +64,22 @@ class ReportTests(unittest.TestCase):
             for sid,start in [('TOC1',0),('TOC2',283)]:
                 x=styles.xpath(f'//w:style[@w:styleId="{sid}"]/w:pPr/w:ind',namespaces=NS)[0]
                 self.assertEqual(int(x.get(q('left')))-int(x.get(q('hanging'))),start)
+    def test_chapter_space_before_is_template_style_only(self):
+        s,o=self.generated()
+        with ZipFile(o) as z:
+            styles=E.fromstring(z.read('word/styles.xml'))
+            document=E.fromstring(z.read('word/document.xml'))
+        for sid, before in [('1','300'),('21','0'),('31','0'),('a1','0')]:
+            spacing=styles.xpath(f'./w:style[@w:styleId="{sid}"]/w:pPr/w:spacing',namespaces=NS)[0]
+            self.assertEqual(spacing.get(q('before')),before)
+            self.assertEqual(spacing.get(q('after')),'0')
+        chapters=document.xpath('./w:body/w:p[w:pPr/w:pStyle/@w:val="1"]',namespaces=NS)
+        self.assertEqual(len(chapters),2)
+        for chapter in chapters:
+            self.assertIsNone(chapter.find('w:pPr/w:spacing',NS))
+            previous=chapter.getprevious()
+            if previous is not None and previous.tag==q('p'):
+                self.assertTrue(previous.xpath('./w:r/w:t | ./w:r/w:drawing | ./w:r/w:fldChar',namespaces=NS))
     def test_citation_group_order(self):
         s,o=self.generated()
         with ZipFile(o) as z:

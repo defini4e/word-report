@@ -21,7 +21,7 @@ Use an isolated Python environment if appropriate. On systems with `python3` rat
 
 ## Design
 
-- Stable Chinese template styles, native Word multilevel lists, white three-line tables, no bold.
+- Stable Chinese template styles, native Word multilevel lists, white three-line tables, no bold. Level-1 chapter titles have 15 pt of space above them; subheadings are unchanged.
 - Semantic UTF-8 JSON input; agent writes content, deterministic Python builds DOCX. No custom styles invented per report.
 - Native numbered bibliography + superscript REF fields; figures, tables and equations use SEQ and REF; section links use heading numbering.
 - Independent read-back validation checks actual XML, reference links/targets, cached values, source block order/text, style and numbering preservation.

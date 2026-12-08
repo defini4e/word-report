@@ -15,3 +15,8 @@
 
 - Windows, Python 3.12.16, python-docx 1.2.0: 29/29 unit tests passed. The bundled example generated and returned `PASS_STRUCTURE` on independent validation.
 - Windows, macOS, and Linux CI results for the tagged commit are recorded in [GitHub Actions](https://github.com/defini4e/word-report/actions). The CI checks run generation and structural validation without a desktop Word layout engine.
+
+## Chapter heading spacing change
+
+- Linux: 30/30 unit tests passed, and the bundled example passed independent structural validation.
+- Before/after LibreOffice rendering of the bundled example showed 15 pt of additional space before each of its two numbered chapter headings, without adding space before subheadings or changing its page count. Desktop Word field and TOC updates were not tested for this change.
